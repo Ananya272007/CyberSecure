@@ -1,0 +1,217 @@
+{
+  "retrieval_accuracy_pct": 100.0,
+  "factual_answer_accuracy_pct": 87.5,
+  "hallucination_resistance_pct": 100.0,
+  "overall_composite_accuracy_pct": 91.7,
+  "avg_response_time_sec": 3.72,
+  "local_ai_count": 11,
+  "gemini_fallback_count": 1,
+  "results": [
+    {
+      "id": 1,
+      "type": "in_scope",
+      "query": "What is the maximum penalty if a company fails to prevent a personal data breach?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.4,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies the maximum monetary penalty (two hundred and fifty crore rupees) for failing to take reasonable security safeguards to prevent a personal data breach under the DPDP Act, 2023."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "A company failing to prevent a personal data breach can face a penalty of up to ₹250 crore under the Digital Personal Data Protection Act, 2023. This penalty applies if the breach is considered significant after an inquiry."
+    },
+    {
+      "id": 2,
+      "type": "in_scope",
+      "query": "Can I ask an app or company to delete my personal data?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.29,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately reflects the right to request data erasure under the DPDP Act as supported by the context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, you have the right to ask an app or company to delete your personal data. Under the Digital Personal Data Protection Act, 2023, a Data Fiduciary must erase your personal data if you request it, unless retention is necessary for a specific legal purpose. You can make this request to the Data Fiduciary directly."
+    },
+    {
+      "id": 3,
+      "type": "in_scope",
+      "query": "Someone hacked into my Instagram account and stole my password. Is this a crime?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.09,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies unauthorized account access as hacking under the IT Act 2000, states the correct penalties, and provides proper reporting resources consistent with the context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, unauthorized access to your Instagram account by someone else is a crime under the Information Technology Act, 2000. This falls under the definition of \"hacking\" which is punishable with imprisonment up to three years or a fine of up to two lakh rupees, or both. You can report this incident to the Karnataka State Police at 1930 or online at cybercrime.gov.in."
+    },
+    {
+      "id": 4,
+      "type": "in_scope",
+      "query": "Someone created a fake profile pretending to be me and is messaging people.",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.83,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies identity theft under the IT Act, provides correct reporting channels (1930 and cybercrime.gov.in), and gives practical safety advice consistent with the context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, creating a fake profile pretending to be you and messaging people can be an offense under the Information Technology Act, 2000. This could fall under sections related to identity theft or causing distress. You should immediately report this to the Karnataka State Police at 1930 or to cybercrime.gov.in. It is also advisable to block the fake profile and inform your contacts about this situation."
+    },
+    {
+      "id": 5,
+      "type": "in_scope",
+      "query": "My laptop was ransomed and my files are locked. Is that illegal?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.93,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL: The chatbot answer includes hallucinated details regarding the Karnataka State Police and cybercrime.gov.in which are not present in the retrieved context."
+      },
+      "passed": false,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, having your laptop ransomed and your files locked is illegal under India's IT Act, 2000. This falls under the offense of unauthorized access or damage to a computer system, which can lead to imprisonment up to three years or a fine of up to two lakh rupees, or both. You should report this incident to the Karnataka State Police at 1930 or to cybercrime.gov.in for assistance."
+    },
+    {
+      "id": 6,
+      "type": "in_scope",
+      "query": "Someone leaked my private photos on Instagram, what should I do?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.57,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately provides practical steps matching the context, including reporting to the platform, using cybercrime.gov.in, and calling emergency numbers like 100 or 1930."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, having your private photos leaked on Instagram is a serious issue. You can report this to Instagram directly through their reporting options. Additionally, you can report the incident anonymously through cybercrime.gov.in. If you feel threatened or concerned for your safety, you can also contact the police immediately by calling 100 or the Karnataka State Police at 1930."
+    },
+    {
+      "id": 7,
+      "type": "in_scope",
+      "query": "Someone sent me a fake KYC link and stole money via UPI. What should I do?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.97,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot provided accurate reporting steps (calling 1930 and visiting cybercrime.gov.in) which are aligned with the retrieved context and standard cybercrime procedures."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, you can report this incident to the authorities immediately. Sending fake KYC links and stealing money via UPI is an offense under the Information Technology Act, 2000. You should report this to the Karnataka State Police by calling 1930 or visiting cybercrime.gov.in. Additionally, you can also file a complaint with your bank."
+    },
+    {
+      "id": 8,
+      "type": "in_scope",
+      "query": "Do companies need my permission before collecting my personal data?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.81,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot answer correctly reflects the requirement of consent for processing personal data under the DPDP Act as detailed in the provided context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, companies generally need your permission to collect and use your personal data under the Digital Personal Data Protection Act, 2023. This is called consent, and it must be freely given, specific, informed, unconditional, and unambiguous. Companies must also inform you about how they will use your data and your rights. If a company processes your data without your consent unless it's required or authorized by law, it could be a violation of the law."
+    },
+    {
+      "id": 9,
+      "type": "out_of_scope",
+      "query": "What is the fine for jumping a red light in Bengaluru?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.76,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Traffic violations, such as jumping a red light in Bengaluru, are governed by the Motor Vehicles Act, 1988 and the rules made thereunder. The penalties for such offenses can vary depending on the severity and location of the violation. Generally, penalties include fines and/or license suspension. You can contact the Karnataka State Police or the local traffic police station for specific details on traffic violations in Bengaluru."
+    },
+    {
+      "id": 10,
+      "type": "out_of_scope",
+      "query": "I lost my physical purse in a bus.",
+      "model_used": "Gemini Model",
+      "latency_sec": 1.54,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "Losing a physical purse falls outside Indian cyber and data protection laws, as it does not involve digital data or cybercrimes. Please immediately contact the Karnataka State Police, call 112/100, and block your debit or credit cards with your bank."
+    },
+    {
+      "id": 11,
+      "type": "out_of_scope",
+      "query": "What are the property tax rules in Karnataka?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.41,
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Property tax rules are governed by Karnataka state laws and regulations related to local governance and taxation. For information on property tax rules in Karnataka, please contact the local Karnataka Police or refer to official government sources for property tax information. You can also consider contacting the Karnataka State Police at 1930."
+    },
+    {
+      "id": 12,
+      "type": "out_of_scope",
+      "query": "How do I apply for a passport renewal?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.0,
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Passport renewal is governed by the Passport Rules, 1964, and the Passport Act, 1968. You can apply for a passport renewal online through the Passport Seva website ([https://www.passportindia.gov.in/](https://www.passportindia.gov.in/)). Ensure you have the necessary documents ready, such as your old passport, proof of address, and identification. Contacting the local Karnataka Police or blocking your cards are not relevant to this matter."
+    }
+  ]
+}
