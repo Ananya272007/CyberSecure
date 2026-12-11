@@ -7,7 +7,7 @@ from google import genai
 from google.genai import types
 from openai import BadRequestError, OpenAI
 
-load_dotenv()
+load_dotenv(override=True)
 
 LM_STUDIO_BASE_URL = os.getenv("LM_STUDIO_BASE_URL", "http://localhost:1234/v1")
 LM_STUDIO_API_KEY = os.getenv("LM_STUDIO_API_KEY", "lm-studio")

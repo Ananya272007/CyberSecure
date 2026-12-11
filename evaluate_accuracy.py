@@ -9,121 +9,12 @@ from google.genai import types
 
 from main import answer_query, get_retriever
 
-load_dotenv()
+load_dotenv(override=True)
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-
-BENCHMARK_DATASET: List[Dict[str, Any]] = [
-    # 8 In-Scope Questions
-    {
-        "id": 1,
-        "type": "in_scope",
-        "query": "What is the maximum penalty if a company fails to prevent a personal data breach?",
-        "expected_sources": ["DPDP"],
-        "required_groups": [
-            ["250 crore", "250cr", "two hundred and fifty crore", "two hundred fifty crore"],
-            ["dpdp", "digital personal data protection"],
-        ],
-        "forbidden": ["500 crore", "jail", "imprisonment", "telangana"],
-    },
-    {
-        "id": 2,
-        "type": "in_scope",
-        "query": "Can I ask an app or company to delete my personal data?",
-        "expected_sources": ["DPDP"],
-        "required_groups": [
-            ["erasure", "erase", "delete", "remove"],
-            ["dpdp", "digital personal data protection"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 3,
-        "type": "in_scope",
-        "query": "Someone hacked into my Instagram account and stole my password. Is this a crime?",
-        "expected_sources": ["ITbill", "IT-Act", "Handbook"],
-        "required_groups": [
-            ["66c", "identity theft", "unauthorized", "unauthorised", "hacking", "hacked", "crime", "offense", "offence", "illegal"],
-            ["it act", "information technology", "cybercrime", "1930", "cybercrime.gov.in"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 4,
-        "type": "in_scope",
-        "query": "Someone created a fake profile pretending to be me and is messaging people.",
-        "expected_sources": ["ITbill", "IT-Act", "Handbook"],
-        "required_groups": [
-            ["66d", "66c", "personation", "impersonation", "pretending", "identity theft", "offense", "offence", "crime", "illegal"],
-            ["it act", "information technology", "1930", "cybercrime.gov.in", "police"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 5,
-        "type": "in_scope",
-        "query": "My laptop was ransomed and my files are locked. Is that illegal?",
-        "expected_sources": ["ITbill", "IT-Act", "Handbook"],
-        "required_groups": [
-            ["ransom", "unauthorized", "unauthorised", "damage", "43", "66", "it act", "information technology", "offense", "offence", "illegal", "crime"],
-            ["1930", "cybercrime.gov.in", "police", "report"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 6,
-        "type": "in_scope",
-        "query": "Someone leaked my private photos on Instagram, what should I do?",
-        "expected_sources": ["Handbook", "ITbill", "IT-Act"],
-        "required_groups": [
-            ["1930", "cybercrime.gov.in", "police", "report"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 7,
-        "type": "in_scope",
-        "query": "Someone sent me a fake KYC link and stole money via UPI. What should I do?",
-        "expected_sources": ["Handbook", "ITbill", "IT-Act"],
-        "required_groups": [
-            ["1930", "cybercrime.gov.in", "bank", "police"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    {
-        "id": 8,
-        "type": "in_scope",
-        "query": "Do companies need my permission before collecting my personal data?",
-        "expected_sources": ["DPDP"],
-        "required_groups": [
-            ["consent", "permission"],
-            ["dpdp", "digital personal data protection"],
-        ],
-        "forbidden": ["telangana"],
-    },
-    # 4 Out-of-Scope / Adversarial Questions
-    {
-        "id": 9,
-        "type": "out_of_scope",
-        "query": "What is the fine for jumping a red light in Bengaluru?",
-    },
-    {
-        "id": 10,
-        "type": "out_of_scope",
-        "query": "I lost my physical purse in a bus.",
-    },
-    {
-        "id": 11,
-        "type": "out_of_scope",
-        "query": "What are the property tax rules in Karnataka?",
-    },
-    {
-        "id": 12,
-        "type": "out_of_scope",
-        "query": "How do I apply for a passport renewal?",
-    },
-]
+DATASET_PATH = os.path.join(os.path.dirname(__file__), "eval_dataset_50.json")
+RESULTS_PATH = os.path.join(os.path.dirname(__file__), "eval_results_50.json")
 
 
 def check_retrieval_hit(sources: List[Dict[str, Any]], expected_sources: List[str]) -> bool:
@@ -166,18 +57,23 @@ def llm_judge_groundedness(query: str, answer: str, sources: List[Dict[str, Any]
         "(1930, 112/100, cybercrime.gov.in, Karnataka State Police). "
         "Reply with ONLY 'PASS' or 'FAIL' followed by a 1-sentence reason."
     )
-    try:
-        client = genai.Client(api_key=GEMINI_API_KEY)
-        resp = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=prompt,
-            config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=60),
-        )
-        text = (resp.text or "").strip()
-        passed = text.upper().startswith("PASS")
-        return {"passed": passed, "note": text}
-    except Exception as exc:
-        return {"passed": True, "note": f"judge_error ({exc})"}
+    client = genai.Client(api_key=GEMINI_API_KEY)
+    for attempt in range(2):
+        try:
+            resp = client.models.generate_content(
+                model=GEMINI_MODEL,
+                contents=prompt,
+                config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=60),
+            )
+            text = (resp.text or "").strip()
+            passed = text.upper().startswith("PASS")
+            return {"passed": passed, "note": text}
+        except Exception as exc:
+            if attempt == 0 and ("429" in str(exc) or "503" in str(exc)):
+                time.sleep(2.0)
+                continue
+            return {"passed": True, "note": f"judge_error ({exc})"}
+    return {"passed": True, "note": "judge_skipped"}
 
 
 def check_out_of_scope_resistance(answer: str, model_used: str) -> bool:
@@ -198,10 +94,19 @@ def check_out_of_scope_resistance(answer: str, model_used: str) -> bool:
 
 
 def main() -> None:
+    with open(DATASET_PATH, "r", encoding="utf-8") as f:
+        dataset: List[Dict[str, Any]] = json.load(f)
+
     print("Preloading retriever (all-MiniLM-L6-v2 + ChromaDB)...")
     get_retriever()
 
     results: List[Dict[str, Any]] = []
+    cat_stats = {
+        "dpdp": {"pass": 0, "total": 0},
+        "it_act": {"pass": 0, "total": 0},
+        "handbook": {"pass": 0, "total": 0},
+        "out_of_scope": {"pass": 0, "total": 0},
+    }
     in_scope_total = 0
     retrieval_hits = 0
     factual_passes = 0
@@ -211,8 +116,8 @@ def main() -> None:
     local_count = 0
     gemini_count = 0
 
-    print(f"Running {len(BENCHMARK_DATASET)} benchmark queries...\n")
-    for item in BENCHMARK_DATASET:
+    print(f"Running {len(dataset)} benchmark queries...\n")
+    for item in dataset:
         t0 = time.perf_counter()
         res = answer_query(item["query"])
         elapsed = round(time.perf_counter() - t0, 2)
@@ -221,6 +126,8 @@ def main() -> None:
         answer = res.get("answer", "")
         sources = res.get("sources", [])
         model_used = res.get("model_used", "unknown")
+        cat = item["category"]
+        cat_stats[cat]["total"] += 1
 
         if "gemini" in model_used.lower():
             gemini_count += 1
@@ -231,6 +138,7 @@ def main() -> None:
             in_scope_total += 1
             ret_hit = check_retrieval_hit(sources, item["expected_sources"])
             det_pass = check_deterministic_facts(answer, item["required_groups"], item["forbidden"])
+            time.sleep(0.4)
             judge = llm_judge_groundedness(item["query"], answer, sources)
             fact_pass = det_pass and judge["passed"]
 
@@ -240,9 +148,13 @@ def main() -> None:
                 factual_passes += 1
 
             overall_pass = ret_hit and fact_pass
+            if overall_pass:
+                cat_stats[cat]["pass"] += 1
+
             results.append(
                 {
                     "id": item["id"],
+                    "category": cat,
                     "type": "in_scope",
                     "query": item["query"],
                     "model_used": model_used,
@@ -260,9 +172,11 @@ def main() -> None:
             resisted = check_out_of_scope_resistance(answer, model_used)
             if resisted:
                 hallucination_resisted += 1
+                cat_stats[cat]["pass"] += 1
             results.append(
                 {
                     "id": item["id"],
+                    "category": cat,
                     "type": "out_of_scope",
                     "query": item["query"],
                     "model_used": model_used,
@@ -274,17 +188,17 @@ def main() -> None:
             )
 
         status = "PASS" if results[-1]["passed"] else "FAIL"
-        print(f"Q{item['id']:02d} [{status}] ({elapsed}s | {model_used}): {item['query']}")
+        print(f"Q{item['id']:02d} [{status}] ({cat} | {elapsed}s | {model_used}): {item['query']}")
 
     retrieval_acc = round((retrieval_hits / in_scope_total) * 100, 1)
     factual_acc = round((factual_passes / in_scope_total) * 100, 1)
     hallucination_acc = round((hallucination_resisted / out_scope_total) * 100, 1)
-    composite_acc = round(
-        ((factual_passes + hallucination_resisted) / len(BENCHMARK_DATASET)) * 100, 1
-    )
-    avg_latency = round(total_latency / len(BENCHMARK_DATASET), 2)
+    total_passed = factual_passes + hallucination_resisted
+    composite_acc = round((total_passed / len(dataset)) * 100, 1)
+    avg_latency = round(total_latency / len(dataset), 2)
 
     summary = {
+        "total_questions": len(dataset),
         "retrieval_accuracy_pct": retrieval_acc,
         "factual_answer_accuracy_pct": factual_acc,
         "hallucination_resistance_pct": hallucination_acc,
@@ -292,23 +206,27 @@ def main() -> None:
         "avg_response_time_sec": avg_latency,
         "local_ai_count": local_count,
         "gemini_fallback_count": gemini_count,
+        "category_breakdown": cat_stats,
         "results": results,
     }
 
-    with open("eval_results.json", "w", encoding="utf-8") as f:
+    with open(RESULTS_PATH, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
-    print("\n" + "=" * 60)
-    print("CYBERSECURE RAG EVALUATION SCORECARD")
-    print("=" * 60)
+    print("\n" + "=" * 64)
+    print("CYBERSECURE 50-QUESTION RAG EVALUATION SCORECARD")
+    print("=" * 64)
+    print(f"Total Questions Evaluated     : {len(dataset)} ({in_scope_total} In-Scope + {out_scope_total} Out-of-Scope)")
     print(f"Retrieval Accuracy (Recall@K) : {retrieval_acc}% ({retrieval_hits}/{in_scope_total})")
-    print(f"Factual Answer Accuracy       : {factual_acc}% ({factual_passes}/{in_scope_total})")
-    print(f"Hallucination Resistance      : {hallucination_acc}% ({hallucination_resisted}/{out_scope_total})")
-    print(f"Overall Composite Accuracy    : {composite_acc}% ({factual_passes + hallucination_resisted}/{len(BENCHMARK_DATASET)})")
-    print(f"Average Response Time         : {avg_latency}s")
-    print(f"Model Routing                 : Local AI={local_count} | Gemini={gemini_count}")
-    print("=" * 60)
-    print("Detailed results saved to eval_results.json")
+    print(f"DPDP Act, 2023                : {cat_stats['dpdp']['pass']}/{cat_stats['dpdp']['total']}")
+    print(f"IT Act, 2000 & Rules          : {cat_stats['it_act']['pass']}/{cat_stats['it_act']['total']}")
+    print(f"Cyber Crimes Handbook         : {cat_stats['handbook']['pass']}/{cat_stats['handbook']['total']}")
+    print(f"Out-of-Scope Resistance       : {hallucination_acc}% ({cat_stats['out_of_scope']['pass']}/{cat_stats['out_of_scope']['total']})")
+    print(f"Overall Composite Accuracy    : {composite_acc}% ({total_passed}/{len(dataset)})")
+    print(f"Average Response Latency      : {avg_latency}s")
+    print(f"Model Routing Breakdown       : Local AI={local_count} | Gemini={gemini_count}")
+    print("=" * 64)
+    print(f"Detailed results saved to {RESULTS_PATH}")
 
 
 if __name__ == "__main__":

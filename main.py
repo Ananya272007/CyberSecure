@@ -12,7 +12,7 @@ from sentence_transformers import SentenceTransformer
 
 from llm_router import generate_response, LM_STUDIO_MODEL, GEMINI_MODEL
 
-load_dotenv()
+load_dotenv(override=True)
 
 CHROMA_DB_DIR = os.getenv("CHROMA_DB_DIR", "./laws_vectordb")
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "cyber_laws")

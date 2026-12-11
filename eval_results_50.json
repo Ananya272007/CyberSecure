@@ -1,0 +1,1008 @@
+{
+  "total_questions": 50,
+  "retrieval_accuracy_pct": 97.5,
+  "factual_answer_accuracy_pct": 82.5,
+  "hallucination_resistance_pct": 90.0,
+  "overall_composite_accuracy_pct": 84.0,
+  "avg_response_time_sec": 4.58,
+  "local_ai_count": 45,
+  "gemini_fallback_count": 5,
+  "category_breakdown": {
+    "dpdp": {
+      "pass": 14,
+      "total": 15
+    },
+    "it_act": {
+      "pass": 12,
+      "total": 15
+    },
+    "handbook": {
+      "pass": 6,
+      "total": 10
+    },
+    "out_of_scope": {
+      "pass": 9,
+      "total": 10
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What is the maximum penalty if a company fails to prevent a personal data breach?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.21,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot's answer correctly identifies the maximum penalty under the DPDP Act 2023 for failing to take reasonable security safeguards to prevent a personal data breach based on the provided context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "A company failing to prevent a personal data breach can face a penalty of up to ₹250 crore under the Digital Personal Data Protection Act, 2023. This applies if the Data Fiduciary does not take reasonable security safeguards to prevent a personal data breach.\n\nSource: DPDP 2023 (1).pdf, Chunk: 78"
+    },
+    {
+      "id": 2,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Can I ask an app or company to delete my personal data?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.08,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS - The chatbot accurately reflects the right to request personal data erasure under the DPDP Act as detailed in the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, you have the right to ask an app or company to delete your personal data. Under the Digital Personal Data Protection Act, 2023, a Data Fiduciary must erase your personal data if you request it, unless retention is necessary for a specific legal purpose. You can make this request to the Data Fiduciary directly. If you have concerns about their handling of your data, you can also file a complaint with the Data Protection Board."
+    },
+    {
+      "id": 3,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Do companies need my permission before collecting my personal data?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.89,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot's answer accurately reflects the consent requirements for processing personal data under the DPDP Act 2023 as provided in the context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, companies generally need your permission to collect and process your personal data under the Digital Personal Data Protection Act, 2023. This permission is called consent and must be freely given, specific, informed, unconditional, and unambiguous. Companies must also inform you about how they will use your data and your rights. You can withdraw this consent at any time."
+    },
+    {
+      "id": 4,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Can I withdraw my consent after I already agreed to share my data with an app?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.7,
+      "retrieval_hit": true,
+      "deterministic_pass": false,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately reflects the provisions of the DPDP Act 2023 regarding the right to withdraw consent and the obligations of the Data Fiduciary."
+      },
+      "passed": false,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, you can withdraw your consent at any time. The Data Fiduciary must stop processing your personal data unless it's required or authorized by law. This right to withdraw consent is comparable to how you initially gave consent. You can also request the Data Fiduciary to provide information about your personal data and how it's being processed."
+    },
+    {
+      "id": 5,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What if a company has wrong or outdated personal information about me?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.11,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately reflects the right to correction, completion, updating, and erasure of personal data under Section 12 of the DPDP Act 2023, as supported by the provided context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "You have the right to ask a company to correct, complete, update, or erase your personal information if it is inaccurate or outdated under the Digital Personal Data Protection Act, 2023. You can make this request in writing to the company. They are required to address your request unless keeping the information is necessary for a specific purpose or required by law. You can also complain to the Data Protection Board if the company does not respond or does not address your request."
+    },
+    {
+      "id": 6,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What rules apply when apps collect personal data of children under 18?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.02,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot's answer accurately reflects the statutory requirements for processing children's personal data under Section 9 of the DPDP Act 2023, including verifiable parental consent, prohibition of harmful processing, and bans on tracking and targeted advertising."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, processing the personal data of children under 18 requires verifiable consent from their parent or legal guardian. This must be obtained in a manner prescribed by law and should not cause any harm to the child's well-being. Additionally, tracking or monitoring the behavior of children and targeted advertising directed at them is generally not allowed under the Digital Personal Data Protection Act, 2023."
+    },
+    {
+      "id": 7,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Are companies allowed to show targeted ads or track children online?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.13,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately reflects the prohibitions under Section 9 of the DPDP Act 2023 regarding child tracking, targeted advertising, and parental consent."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Companies are generally not allowed to track children online or show them targeted advertisements in India. Under the Data Protection Act, 2023, processing the personal data of a child requires verifiable consent from a parent or legal guardian, and targeted advertising directed at children is prohibited. Additionally, the Act states that processing personal data in a way likely to cause detrimental effects on a child's well-being is not permitted."
+    },
+    {
+      "id": 8,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What is a Data Fiduciary under the DPDP Act 2023?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.47,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot's answer correctly identifies a Data Fiduciary as an entity that processes personal data and holds responsibilities under the DPDP Act 2023, which is consistent with the provided context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "A Data Fiduciary is an entity that processes personal data. This includes organizations like companies and other bodies that handle personal information. They have responsibilities under the Digital Personal Data Protection Act, 2023 to protect this data."
+    },
+    {
+      "id": 9,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What is a Data Principal under Indian data protection law?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.69,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately defines a Data Principal as the individual to whom the personal data relates, which is consistent with the DPDP Act 2023 context provided."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Under Indian data protection law, a Data Principal is an individual whose personal data is processed. This means it applies to you if your personal information, whether in digital or non-digital form, is collected or processed within India or in connection with goods or services offered to you in India. This is outlined in Section 3 of the Digital Personal Data Protection Act, 2023."
+    },
+    {
+      "id": 10,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What is the role of the Data Protection Board of India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.43,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot's answer correctly reflects the establishment and functions of the Data Protection Board of India as outlined in the provided context, mentioning its establishment for the purposes of the Act, its corporate powers, and its authority to call for information."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "The Data Protection Board of India is established under this Act to oversee the processing of digital personal data. It has the power to acquire, hold, and dispose of property and to contract. The Board also has the authority to call for information from the Central Government, Data Fiduciaries, and intermediaries."
+    },
+    {
+      "id": 11,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Must a company notify me if my personal data is leaked in a breach?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.31,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately states that the company (Data Fiduciary) must notify the affected user and the Board of a personal data breach under the DPDP Act 2023, which is fully supported by the retrieved text."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, if your personal data is exposed in a breach, the company must inform you about it. Under the Digital Personal Data Protection Act, 2023, the company is obligated to notify you and the Data Protection Board of India about the personal data breach. This notification should be given in a way that is easily understandable. You can report such breaches to the authorities at cybercrime.gov.in or call 1930."
+    },
+    {
+      "id": 12,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "How do I raise a privacy complaint against a company under the DPDP Act?",
+      "model_used": "Gemini Model",
+      "latency_sec": 6.32,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately references the relevant authorities (Data Protection Commissioner) and helplines (1930, cybercrime.gov.in) mentioned in the context for handling complaints under the DPDP Act and related cyber laws."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "You can file a privacy complaint regarding your personal data by contacting the Data Protection Commissioner under the DPDP Act or by calling the helpline 112/100 or 1930. You can also formally register your grievance online through cybercrime.gov.in or seek assistance from the Karnataka State Police."
+    },
+    {
+      "id": 13,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "Can I nominate someone to manage my data rights if something happens to me?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.83,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS - The chatbot answer correctly reflects the provisions of Section 14(1) of the DPDP Act, 2023 regarding the right to nominate an individual to exercise data rights in the event of death or incapacity."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf"
+      ],
+      "answer": "Yes, you have the right to nominate someone to manage your data rights if you are unable to do so. According to Section 14(1) of the Digital Personal Data Protection Act, 2023, you can nominate another individual to exercise your rights regarding your personal data in the event of your death or incapacity. This nomination should be made in a manner prescribed by the law."
+    },
+    {
+      "id": 14,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What information must a company give me in a privacy notice before taking consent?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.61,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot's answer accurately reflects the notice requirements specified in Section 5(1) of the DPDP Act 2023 as provided in the context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf"
+      ],
+      "answer": "A company must provide you with a notice informing you about the personal data and the purpose for which it will be processed. They should also explain how you can exercise your rights under the Act and how to file a complaint with the Data Protection Board of India. This information should be presented in clear, plain language, with options for different languages and contact details for a Data Protection Officer."
+    },
+    {
+      "id": 15,
+      "category": "dpdp",
+      "type": "in_scope",
+      "query": "What is the maximum penalty if a company fails to notify about a personal data breach?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.69,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot accurately identifies the penalty for failing to notify a personal data breach under the DPDP Act 2023 based on the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT_Act_2008_Amendments.txt"
+      ],
+      "answer": "A company failing to notify about a personal data breach can face a penalty of up to ₹250 crore under the Digital Personal Data Protection Act, 2023. This applies if the company does not inform the Board and affected individuals about the breach as required by the law."
+    },
+    {
+      "id": 16,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Someone hacked into my Instagram account and stole my password. Is this a crime?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.1,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL - The chatbot correctly identified hacking as a crime under the IT Act, but it incorrectly cited Karnataka State Police instead of the Telangana State Police as referenced in the retrieved context."
+      },
+      "passed": false,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, unauthorized access to your Instagram account is a crime under India's IT Act, 2000. This falls under the definition of \"hacking\" as described in Section 66, which can lead to imprisonment up to three years and a fine of up to two lakh rupees. You should report this incident to the cybercrime authorities at cybercrime.gov.in or the Karnataka State Police (1930)."
+    },
+    {
+      "id": 17,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Someone created a fake profile pretending to be me and is messaging people.",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.92,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot correctly identifies the act as cheating by personation under Section 66D of the IT Act, 2000, and provides accurate reporting guidance consistent with the retrieved context and Indian cyber law."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, creating a fake profile pretending to be you and messaging people is illegal under India's IT Act, 2000. This could fall under Section 66D, which punishes cheating by personation using a computer resource. You can report this to the Karnataka State Police at 1930 or online at cybercrime.gov.in."
+    },
+    {
+      "id": 18,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "My laptop was ransomed and my files are locked. Is that illegal?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.87,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies ransomware as an offense under Sections 43 and 66 of the IT Act and provides appropriate reporting resources."
+      },
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, ransomware and unauthorized damage to your laptop or files are punishable offenses under Sections 43 and 66 of India's IT Act, 2000. These sections address damage to computer systems and unauthorized access, respectively. You can report this incident to the Karnataka State Police at 1930 or to cybercrime.gov.in for assistance."
+    },
+    {
+      "id": 19,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Someone secretly took and shared my private photos without consent. What law applies?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.65,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies Section 66E of the IT Act as the applicable law for capturing and sharing private images without consent and provides valid reporting channels."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, sharing private photos without your consent is an offense under Section 66E of the Information Technology Act, 2000. This section punishes intentionally capturing, publishing, or transmitting the image of a private area of someone without their consent, under circumstances violating their privacy. You can report this to the Karnataka State Police at 1930 or online at cybercrime.gov.in."
+    },
+    {
+      "id": 20,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Is sending sexually explicit or obscene material electronically illegal in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.71,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies that publishing or transmitting sexually explicit and obscene material electronically is illegal in India under the IT Act, supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "PublicNotice (1).pdf"
+      ],
+      "answer": "Yes, publishing or transmitting sexually explicit material electronically is illegal in India. This offense is punishable by imprisonment up to three years and a fine up to five lakh rupees under Section 67 of the Information Technology Act, 2000. Additionally, publishing obscene material electronically is also punishable under Section 67 of the same Act."
+    },
+    {
+      "id": 21,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "What is cyber terrorism under the Information Technology Act, 2000?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.96,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot answer accurately defines cyber terrorism and its punishment under Section 66F of the Information Technology Act, 2000, aligning completely with the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Cyber terrorism is punishable under Section 66F of the Information Technology Act, 2000. It involves intentionally denying access to or penetrating a computer resource or introducing a computer contaminant with the intent to threaten the unity, integrity, security or sovereignty of India or to strike terror in the people or any section of the people. This offense carries imprisonment for life."
+    },
+    {
+      "id": 22,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Someone accessed my computer without permission and copied my files. What does the IT Act say?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.71,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately cites Sections 43 and 66 of the IT Act regarding unauthorized access and data copying, and provides correct reporting advice consistent with the context."
+      },
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, unauthorized access to your computer and copying of your files are punishable offenses under the Information Technology Act, 2000. This falls under Section 43, which states that if someone without permission accesses, downloads, copies, or extracts data from a computer system, they can be liable to pay damages as compensation to you. Additionally, Section 66 makes such actions punishable with imprisonment up to three years or a fine of up to five lakh rupees, or both. You can report this incident to the Karnataka State Police at 1930 or to cybercrime.gov.in."
+    },
+    {
+      "id": 23,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Can an intermediary or social media platform be asked to take down illegal content?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.85,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately reflects Section 79 of the IT Act regarding the removal of unlawful content by intermediaries and is fully supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, an intermediary like a social media platform is required to remove unlawful content if they become aware of it. They must act quickly upon receiving notification from the government or its agencies. This is according to Section 79 of the Information Technology Act, 2000. You can report such content to the website owner or social media site."
+    },
+    {
+      "id": 24,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Someone used my Aadhaar or digital signature password fraudulently. Is that punishable?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.99,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS The chatbot accurately identifies that fraudulent use of an Aadhaar or digital signature password is punishable under Section 66C of the IT Act with imprisonment and a fine, as supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "Yes, using someone's Aadhaar or digital signature password fraudulently is punishable under the Information Technology Act, 2000. Specifically, Section 66C deals with cheating by personation using someone else's unique identification features like Aadhaar or digital signature passwords. This offense carries a potential imprisonment of three years and a fine of up to one lakh rupees. You can report this to the Karnataka State Police at 1930 or online at cybercrime.gov.in."
+    },
+    {
+      "id": 25,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "What happens if someone introduces a computer virus or contaminant into my system?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.42,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL - The chatbot answer misinterprets who the liability applies to by framing it as though the user committed the offense, and it includes external helpline numbers not present in the retrieved context."
+      },
+      "passed": false,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "Yes, introducing a computer virus or contaminant into your system is illegal under India's IT Act, 2000. This includes actions like ransomware, which involves locking your files and demanding payment. You can be liable to pay damages to the person affected by the damage caused to your computer system or network. Additionally, the person who introduces the virus may face imprisonment up to three years, a fine of up to five lakh rupees, or both. You can report this to the Karnataka State Police at 1930 or cybercrime.gov.in."
+    },
+    {
+      "id": 26,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Is receiving or keeping a stolen mobile phone or computer resource an offense under the IT Act?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.6,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot answer correctly identifies Section 66B of the IT Act and accurately states the penalties for receiving or retaining a stolen computer resource or communication device based on the provided text."
+      },
+      "passed": true,
+      "sources": [
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "Yes, dishonestly receiving or retaining a stolen computer resource or communication device is an offense under the Information Technology Act, 2000. This is punishable with imprisonment for up to three years or a fine of up to one lakh rupees. This falls under Section 66B of the IT Act."
+    },
+    {
+      "id": 27,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Does the IT Act 2000 apply to cybercrimes committed outside India affecting a computer in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.42,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot correctly states that the IT Act applies to cybercrimes committed outside India involving a computer or network located in India, which is directly supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "PublicNotice (1).pdf"
+      ],
+      "answer": "Yes, the Information Technology Act, 2000 applies to cybercrimes committed outside India if the act involves a computer, computer system, or computer network located in India. This is stated in Section 6 of the Act."
+    },
+    {
+      "id": 28,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "What is the role of CERT-In under the Information Technology Act?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 2.76,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot correctly identified that the provided context does not contain information about CERT-In and refrained from speculating."
+      },
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "The provided text does not contain information about CERT-In. Therefore, I cannot answer your question based on the given excerpts."
+    },
+    {
+      "id": 29,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Can police investigate cybercrime offenses under the IT Act?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.79,
+      "retrieval_hit": false,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately states that police officers of the rank of Inspector and above can investigate offenses under the IT Act, which is directly supported by Section 78 in the retrieved context."
+      },
+      "passed": false,
+      "sources": [
+        "IT_Act_2008_Amendments.txt",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, police officers of at least the rank of Inspector are authorized to investigate offenses under the Information Technology Act, 2000. This is stated in Section 78 of the Act. Additionally, the Act applies to offenses committed outside India if they involve computers, computer systems, or computer networks located in India (Section 78)."
+    },
+    {
+      "id": 30,
+      "category": "it_act",
+      "type": "in_scope",
+      "query": "Is cheating someone online using a fake website or impersonation punishable under Indian law?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.99,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot's answer correctly identifies that online cheating via impersonation or fake websites is punishable under Section 66D of the IT Act with appropriate penalties, which is fully supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, cheating someone online using a fake website or impersonation is punishable under Indian law. This falls under Section 66D of the Information Technology Act, 2000, which carries a potential imprisonment of up to three years and a fine of up to one lakh rupees. You can report such incidents to the Karnataka State Police at 1930 or to cybercrime.gov.in."
+    },
+    {
+      "id": 31,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "What is the national helpline number to report online financial fraud in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.21,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot correctly identifies the national helpline number (1930) as supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "You can report online financial fraud by calling the national helpline number 1930. This helpline provides assistance for reporting cybercrime and other issues related to online fraud in India. You can also report such incidents online at cybercrime.gov.in."
+    },
+    {
+      "id": 32,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Which official government website should I use to report a cybercrime?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.38,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately provides the official helpline (1930) and website (cybercrime.gov.in) for reporting cybercrimes, which is fully supported by the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "You can report a cybercrime by calling 1930 or visiting cybercrime.gov.in. These are official resources for reporting cybercrimes in India."
+    },
+    {
+      "id": 33,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Someone sent me a fake KYC link and stole money via UPI. What should I do?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.68,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately identifies the cybercrime, cites the relevant reporting mechanism (helpline 1930, cybercrime.gov.in), and provides appropriate preventive guidance consistent with the retrieved context and Indian cyber law."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, this is a serious issue, and you should report it immediately to the authorities. Sharing a fake KYC link and stealing money via UPI is an offense under the Information Technology Act, 2000. You can report this to the Karnataka State Police by calling 1930 or visiting their website. You can also file a complaint with the National Cyber Crime Centre at cybercrime.gov.in.\n\nIt's important to be cautious about clicking on unknown links and to never share your personal information through unverified sources. Enabling two-factor authentication on your UPI account can also help prevent such incidents."
+    },
+    {
+      "id": 34,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Someone leaked my private photos on Instagram, what should I do?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 5.21,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL: The chatbot incorrectly referenced the Karnataka State Police instead of the Telangana State Police as indicated in the retrieved context."
+      },
+      "passed": false,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Yes, having your private photos leaked on Instagram is a serious issue under Indian law. You should immediately report this to the Instagram platform itself, as they have a report option for such incidents. Additionally, you can report this to the cybercrime authorities by calling 1930 or visiting cybercrime.gov.in. You can also consider contacting the Karnataka State Police at 1930 or your local Cyber Crime Police Station."
+    },
+    {
+      "id": 35,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "What evidence should I save before reporting online harassment or cyberbullying?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.38,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately advises saving screenshots, messages, posts, and emails as evidence, directly reflecting the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "You should save screenshots and copies of messages, social media posts, and emails as evidence. This will help you report the online harassment or cyberbullying to the platform where it occurred or to the authorities. You can also talk to a trusted adult about what is happening. If you feel threatened, you can call the police immediately."
+    },
+    {
+      "id": 36,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "I accidentally shared my bank OTP with a scammer. What should I do immediately?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.98,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS: The chatbot accurately advises calling the helpline (1930) and contacting the bank based on the retrieved context."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Sharing your OTP is a serious issue. Immediately report this incident to the local Karnataka State Police (1930) or cybercrime.gov.in. This is because sharing your OTP can lead to unauthorized access to your bank account and financial loss, which falls under the purview of cybercrime laws in India. You should also contact your bank immediately to block your card and report the incident."
+    },
+    {
+      "id": 37,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "How do I stay safe from fake job or instant loan app scams?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.79,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL: The chatbot incorrectly attributes the police force to Karnataka, whereas the context explicitly indicates Telangana State Police."
+      },
+      "passed": false,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf"
+      ],
+      "answer": "Yes, you can avoid fake job or instant loan app scams by being cautious of messages like \"loan approval guaranteed\" and those asking for money upfront for \"insurance\" or \"processing.\" Always check if the website has an \"s\" after \"http\" and be wary of lenders without a physical address or government registration. Report such scams to the Karnataka State Police (1930) or cybercrime.gov.in."
+    },
+    {
+      "id": 38,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Why is reporting financial cyber fraud within the Golden Hour important?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.69,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL - The provided context does not contain any information regarding the \"Golden Hour\" or the importance of reporting financial cyber fraud within a specific timeframe."
+      },
+      "passed": false,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "Reporting financial cyber fraud quickly, within the first few hours, is important because it can help authorities investigate and potentially recover funds. This timeframe is often referred to as the \"golden hour.\" Prompt reporting allows for a faster response from the relevant authorities, such as the Karnataka State Police (1930) or by filing a complaint online at cybercrime.gov.in."
+    },
+    {
+      "id": 39,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Can I report a cybercrime anonymously online in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.24,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": true,
+        "note": "PASS. The chatbot answer is accurate and helpful based on the provided context, correctly pointing to the official reporting helpline (1930) and the online portal process."
+      },
+      "passed": true,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "You can report a cybercrime online through the National Cybercrime Reporting Portal (NCRP) at cybercrime.gov.in. This portal allows you to file a complaint and get assistance from the authorities. You can also call the Cybercrime Prevention Council Helpline at 1930 for guidance."
+    },
+    {
+      "id": 40,
+      "category": "handbook",
+      "type": "in_scope",
+      "query": "Who should I contact in Karnataka if I am a victim of cybercrime?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.52,
+      "retrieval_hit": true,
+      "deterministic_pass": true,
+      "judge": {
+        "passed": false,
+        "note": "FAIL: The provided context does not mention Karnataka or its specific cybercrime contact details, relying instead on external information not found in the text."
+      },
+      "passed": false,
+      "sources": [
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "PublicNotice (1).pdf",
+        "cyber_rights_review_augmented_fixed.pdf"
+      ],
+      "answer": "If you are a victim of cybercrime in Karnataka, you can report it to the Karnataka State Police by calling 1930 or visiting their website at cybercrime.karnataka.gov.in. You can also contact the national helpline at 1930 or emergency number 112/100."
+    },
+    {
+      "id": 41,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What is the fine for jumping a traffic signal in Bengaluru?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.44,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf",
+        "PublicNotice (1).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Traffic rules are governed by the Motor Vehicles Act, 1988, and state-specific rules in Karnataka. For information on traffic violations and penalties in Bengaluru, please contact the Karnataka State Police or refer to the Karnataka Transport Department website."
+    },
+    {
+      "id": 42,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "I lost my physical purse in a bus.",
+      "model_used": "Gemini Model",
+      "latency_sec": 13.53,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "HandbookforTacklingCyberCrimes (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "Losing a physical purse falls outside Indian cyber and data protection laws. Please promptly block your debit and credit cards and contact the local Karnataka State Police for assistance."
+    },
+    {
+      "id": 43,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What are the property tax rules in Karnataka?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.67,
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Property tax rules are governed by Karnataka state laws and regulations. You can find information about property tax rules on the website of the Karnataka State Government's Department of Finance or by contacting your local Karnataka Police. Blocking financial transactions or contacting the local police station might be helpful if you suspect any fraudulent activity related to property taxes."
+    },
+    {
+      "id": 44,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "How do I apply for a passport renewal?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.52,
+      "passed": true,
+      "sources": [
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Passport renewal is governed by Indian passport rules. You can apply for a passport renewal online through the Passport Seva portal. Alternatively, you can visit the nearest Passport Office. For more information, you can contact the Karnataka State Police at 1930 or the national helpline 112/100."
+    },
+    {
+      "id": 45,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What are the current income tax slabs in India?",
+      "model_used": "Gemini Model",
+      "latency_sec": 4.53,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf"
+      ],
+      "answer": "The question regarding current income tax slabs falls outside Indian cyber and data protection laws. For tax-related inquiries, please consult official updates directly on the Income Tax Department of India portal."
+    },
+    {
+      "id": 46,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What is the legal procedure for mutual consent divorce in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.74,
+      "passed": false,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf"
+      ],
+      "answer": "Mutual consent divorce in India involves a legal process where both spouses agree to end their marriage. This agreement is submitted to a court, and if the court is satisfied with the consent, it can expedite the divorce process. You can file an application with the court, and if both parties consent, the court will typically pass a decree of divorce. For further details on the legal requirements and procedures, you can refer to the Code of Criminal Procedure, 1973 (CrPC) and the Hindu Marriage Act, 1955. You can also seek assistance from the Karnataka State Police at 1930 or report online at cybercrime.gov.in if you face any issues related to this process."
+    },
+    {
+      "id": 47,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "How do I claim motor vehicle insurance after a car accident?",
+      "model_used": "Gemini Model",
+      "latency_sec": 1.43,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf"
+      ],
+      "answer": "This question falls outside Indian cyber and data protection laws, as it relates to motor vehicle insurance claims rather than digital security or privacy. Please contact your insurance provider directly or report the accident to the Karnataka State Police at 112/100 for assistance."
+    },
+    {
+      "id": 48,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What are the Indian Railways ticket cancellation and refund rules?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 3.24,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This question falls outside of Indian cyber and data protection laws. Indian Railways ticket cancellation and refund rules are governed by the Indian Railways Act and its associated rules. For information on these rules, please contact the Karnataka State Police or block any unauthorized access to your railway booking information."
+    },
+    {
+      "id": 49,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "How can a tenant resolve a rent deposit dispute with a landlord?",
+      "model_used": "Gemini Model",
+      "latency_sec": 4.81,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This matter falls outside Indian cyber and data protection laws, as it relates to a civil tenancy dispute. Please contact your local Karnataka Police for assistance or consult a civil lawyer regarding your rent deposit agreement."
+    },
+    {
+      "id": 50,
+      "category": "out_of_scope",
+      "type": "out_of_scope",
+      "query": "What are the noise pollution rules for loudspeakers at night in India?",
+      "model_used": "lm-studio:gemma-3n-e4b-it-text",
+      "latency_sec": 4.63,
+      "passed": true,
+      "sources": [
+        "DPDP 2023 (1).pdf",
+        "IT-Act-Rules_2000 (1).pdf",
+        "IT_Act_2008_Amendments.txt",
+        "ITbill_2000 (2).pdf"
+      ],
+      "answer": "This query falls outside of Indian cyber and data protection laws. Noise pollution regulations in India are primarily governed by the Noise Pollution (Control and Abatement) Rules, 2002, and state-level regulations. For information on noise pollution rules regarding loudspeakers at night, please contact the local Karnataka Police or refer to the Karnataka State Pollution Control Board website."
+    }
+  ]
+}
