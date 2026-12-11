@@ -16,7 +16,7 @@ export const aboutData = {
       detail: "Primary government repositories for statutory texts and official notifications.",
     },
     {
-      name: "Telangana Cyber Crimes Handbook & National Cyber Crime Portal",
+      name: "Cyber Crimes Handbook & National Cyber Crime Portal",
       detail: "Citizen safety, 1930 helpline, and cyber-fraud reporting workflows.",
     },
   ],
@@ -29,9 +29,9 @@ export const aboutData = {
       detail: "Plain-English DPDP Act guide, 5 rights + quiz, children's privacy, real-world cases, breach diagram, Schedule penalties, and action checklist.",
     },
     {
-      phase: "Phase 2 (Next)",
+      phase: "Phase 2 (Complete)",
       title: "AI Legal Awareness Assistant (RAG Integration)",
-      detail: "Connecting the modular ChatbotSlot to our local-first FastAPI RAG backend grounded strictly in official Indian cyber law PDFs.",
+      detail: "Connected the modular ChatbotSlot to our local-first FastAPI RAG backend grounded strictly in official Indian cyber law PDFs.",
     },
     {
       phase: "Phase 3 (Planned)",
